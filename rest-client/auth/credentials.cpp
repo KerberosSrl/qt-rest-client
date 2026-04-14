@@ -18,6 +18,8 @@
 #include "credentials.h"
 
 Credentials::Credentials(QObject* parent) : QObject(parent) {
+    _username = NULL;
+    _password = NULL;
 }
 
 Credentials::~Credentials() {
@@ -43,6 +45,10 @@ void Credentials::setPassword(QString* password) {
     if (_password == password)
         return;
 
+    if (_password) {
+        delete _password;
+    }
+
     _password = password;
     emit passwordChanged(password);
 }
@@ -50,6 +56,10 @@ void Credentials::setPassword(QString* password) {
 void Credentials::setUsername(QString* username) {
     if (_username == username)
         return;
+
+    if (_username) {
+        delete _username;
+    }
 
     _username = username;
     emit usernameChanged(username);

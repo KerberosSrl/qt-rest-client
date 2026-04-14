@@ -30,7 +30,7 @@ class BasicCredentials : public Credentials {
         explicit BasicCredentials(QObject* parent = 0);
         ~BasicCredentials();
 
-        QString* asBase64() const;
+        QString asBase64() const;
 };
 
 #endif // BASICCREDENTIALS_H

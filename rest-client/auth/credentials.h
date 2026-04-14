@@ -36,7 +36,7 @@ class Credentials : public QObject {
         void setUsername(QString* username);
         void setPassword(QString* password);
 
-        virtual QString* asBase64() const = 0;
+        virtual QString asBase64() const = 0;
 
     signals:
         void usernameChanged(QString* username);

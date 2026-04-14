@@ -54,6 +54,10 @@ RestClient::~RestClient() {
         delete _manager;
         _manager = NULL;
     }
+    if (_credentials) {
+        delete _credentials;
+        _credentials = NULL;
+    }
 }
 
 const QString RestClient::Json = "application/json";
@@ -297,7 +301,7 @@ QJsonDocument* RestClient::processJsonReply(QNetworkReply* reply, bool sendParse
         }
 
         if (sendParseError) {
-            sendError("Bad response format" + error.error, response);
+            sendError(QString("Bad response format: %1").arg(error.error), response);
         } else if (result) {
             (*result).clear();
             (*result).append(response);

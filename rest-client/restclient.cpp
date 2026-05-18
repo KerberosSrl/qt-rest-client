@@ -113,7 +113,7 @@ QJsonDocument* RestClient::postJson(const QUrl& url, const QJsonDocument& docume
     connect(_manager, SIGNAL(finished(QNetworkReply*)), &eventLoop, SLOT(quit()));
 
     setContentType(Json);
-    QNetworkReply* reply = doPost(url, document.toJson());
+    QNetworkReply* reply = doPost(url, document.toJson(QJsonDocument::Compact));
     eventLoop.exec();
 
     disconnect(_manager, SIGNAL(finished(QNetworkReply*)), &eventLoop, SLOT(quit()));
@@ -124,7 +124,7 @@ QJsonDocument* RestClient::postJson(const QUrl& url, const QJsonDocument& docume
 void RestClient::postResource(const QUrl& url, const QJsonDocument& document) {
     _isAsync = true;
 
-    doPost(url, document.toJson());
+    doPost(url, document.toJson(QJsonDocument::Compact));
 }
 
 QJsonDocument* RestClient::putJson(const QUrl& url, const QJsonDocument& document) {
@@ -134,7 +134,7 @@ QJsonDocument* RestClient::putJson(const QUrl& url, const QJsonDocument& documen
     connect(_manager, SIGNAL(finished(QNetworkReply*)), &eventLoop, SLOT(quit()));
 
     setContentType(Json);
-    QNetworkReply* reply = doPut(url, document.toJson());
+    QNetworkReply* reply = doPut(url, document.toJson(QJsonDocument::Compact));
     eventLoop.exec();
 
     disconnect(_manager, SIGNAL(finished(QNetworkReply*)), &eventLoop, SLOT(quit()));
@@ -145,7 +145,7 @@ QJsonDocument* RestClient::putJson(const QUrl& url, const QJsonDocument& documen
 void RestClient::putResource(const QUrl& url, const QJsonDocument& document) {
     _isAsync = true;
 
-    doPut(url, document.toJson());
+    doPut(url, document.toJson(QJsonDocument::Compact));
 }
 
 RestClient::AuthenticationMode RestClient::authenticationMode() const {
